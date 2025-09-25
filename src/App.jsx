@@ -1,27 +1,29 @@
-import React from 'react'
-import './App.css';
-import Layout from './Layout'
-import Employee from './Pages/Employee'
-import AddEmp from "./Component/AddEmp"
-import Menu from  './Component/Menu'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-const App = () => {
-  return (
-    <div>
-      <BrowserRouter>
-      <Routes>
-          <Route path='/' element={<Layout />} />
-          <Route path='/employee' element={<Employee />} />
-           <Route path='/addemp' element={<AddEmp />} />
-          {/* <Route path='/' element={<Layout />} /> */}
+import Layout from "./Layout";
+import Employee from "./Component/Employee";
+import AddEmp from "./Component/AddEmp";
+import './App.css'
 
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Layout as the parent */}
+        <Route path="/" element={<Layout />}>
+          {/* Default page (Dashboard → Employee page) */}
+          <Route index element={<Employee />} />
+
+          {/* Other child pages */}
+          <Route path="employee" element={<Employee />} />
+          <Route path="addemp" element={<AddEmp />} />
+               {/* <Route path="/" element={<Employee />} /> */}
+        {/* <Route path="/addemp" element={<AddEmployeeForm />} /> */}
+        <Route path="/addemp/:id" element={<AddEmp />} />
+        <Route path="/addemp/:id/view" element={<AddEmp />} />
+        </Route>
       </Routes>
-      
-      
-      </BrowserRouter>
-     
-    </div>
-  )
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;

@@ -7,22 +7,14 @@ import { Outlet } from "react-router-dom";
 
 const Layout = () => {
   return (
-    <div className="container-fluid vh-100">
-      <div className="row h-100">
-        {/* Sidebar */}
-        <div className="col-4 bg-dark text-white p-3 d-flex flex-column sidebar-fixed">
+    <div className="">
+    <div><Header /></div>
+      <div className="row ">
+        <div className="col-lg-2 border-end">
           <Sidebar />
         </div>
-
-        {/* Main area */}
-        <div className="col-8 d-flex flex-column p-0">
-          {/* Header */}
-          <div className="header-fixed border-bottom bg-white">
-            <Header />
-          </div>
-
-          {/* Content */}
-          <div className="content-scroll flex-grow-1 bg-light p-3 overflow-auto">
+        <div className="col-lg-10">
+          <div className="">
             <Outlet />
           </div>
         </div>
@@ -30,6 +22,5 @@ const Layout = () => {
     </div>
   );
 };
-
 
 export default Layout;

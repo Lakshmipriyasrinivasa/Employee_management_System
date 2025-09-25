@@ -40,20 +40,28 @@
 .read-the-docs {
   color: #888;
 } */
-html, body, #root {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  background: #fafbfc;
+
+body
+ {
+
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+
 }
 
-.sidebar {
-  min-width: 240px;
-  height: 100vh;
-  background: #fff;
-  border-right: 1px solid #eee;
-  padding-top: 40px;
+.algn {
+  display: flex;
+  justify-content: end;
+  place-items: center;
 }
+.avatar {
+  width: 30px !important; /* adjust size */
+  height: 30px !important; /* make square */
+  border-radius: 50% !important;
+
+}
+
 .sidebar ul {
   padding-left: 0;
   list-style: none;
@@ -66,10 +74,11 @@ html, body, #root {
 .sidebar a {
   text-decoration: none;
   color: #888;
-  font-size: 20px;
+  font-size: 17px;
   margin-left: 10px;
 }
-.sidebar .active, .sidebar a.active {
+.sidebar .active,
+.sidebar a.active {
   color: #fff;
   background: #0191ff;
   border-radius: 30px;
@@ -80,32 +89,9 @@ html, body, #root {
   background: #fafbfc;
   font-size: 1.15rem;
 }
-.table td, .table th {
+.table td,
+.table th {
   vertical-align: middle !important;
 }
-.table img {
-  width: 48px;
-  border-radius: 50%;
-}
-.search-bar {
-  border-radius: 12px;
-  padding: 8px 16px;
-  border: 1px solid #dedede;
-  background: #fafbfc;
-  width: 300px;
-  margin-right: 1rem;
-}
-.add-btn {
-  background: #0191ff;
-  color: #fff;
-  border-radius: 12px;
-  border: none;
-  padding: 12px 32px;
-  font-size: 1.1rem;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-@media (max-width: 900px) {
-  .sidebar { min-width: 70px; }
-}
+
+
